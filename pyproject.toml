@@ -55,6 +55,7 @@ strict = true
 python_version = "3.11"
 mypy_path = "src"
 packages = ["modelgate"]
+plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 module = ["shap", "shap.*", "sklearn", "sklearn.*", "scipy", "scipy.*", "joblib", "joblib.*"]

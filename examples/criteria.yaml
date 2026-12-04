@@ -1,0 +1,41 @@
+# Acceptance criteria for the demo model "kestrel-pd" (Kestrel Lending is fictional).
+# Every threshold here is an illustration chosen for the synthetic data, not a
+# recommendation for any real portfolio.
+model_name: kestrel-pd
+
+performance:
+  min_auc_lower: 0.65          # lower end of the 95% bootstrap interval
+  max_brier: 0.07
+  max_ece: 0.015
+  max_abs_calibration_in_the_large: 0.01
+
+drift:
+  max_feature_psi: 0.25        # "significant shift" rule of thumb
+  max_score_psi: 0.10
+
+explainability:
+  tolerance: 0.001             # probability units
+  monotonic:
+    debt_to_income: increasing
+    credit_utilisation: increasing
+    annual_income: decreasing
+
+stress:
+  max_under_prediction_ratio: 1.75   # observed / predicted default rate
+  max_auc_drop: 0.05
+  scenarios:
+    - name: mild_recession
+      unemployment_rate: 6.5
+      base_rate: 5.0
+      income_change: -0.03
+    - name: severe_recession
+      unemployment_rate: 9.0
+      base_rate: 7.0
+      income_change: -0.10
+      utilisation_shift: 0.10
+
+settings:
+  n_resamples: 1000
+  confidence: 0.95
+  seed: 0
+  stress_rows: 20000
