@@ -37,6 +37,13 @@ class CheckResult:
     passed: bool
     detail: str = ""
 
+    def __post_init__(self) -> None:
+        # Comparisons on numpy values return numpy types, which the json module
+        # cannot serialise. Store plain Python types.
+        object.__setattr__(self, "observed", float(self.observed))
+        object.__setattr__(self, "threshold", float(self.threshold))
+        object.__setattr__(self, "passed", bool(self.passed))
+
 
 @dataclass
 class GateResult:

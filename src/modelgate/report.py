@@ -13,6 +13,8 @@ import math
 from datetime import UTC, datetime
 from typing import Any
 
+import numpy as np
+
 from modelgate import __version__
 from modelgate.gate import CheckResult, GateResult
 
@@ -24,6 +26,8 @@ def _num(value: float | None, digits: int = 4) -> str:
 
 
 def _json_safe(value: Any) -> Any:
+    if isinstance(value, np.generic):
+        value = value.item()
     if isinstance(value, float) and not math.isfinite(value):
         return None
     if isinstance(value, dict):

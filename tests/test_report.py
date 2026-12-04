@@ -110,3 +110,21 @@ def test_json_writes_nan_as_null_not_invalid_json() -> None:
 
 def test_default_timestamp_is_utc() -> None:
     assert to_dict(make_result(failing=False))["generated_at"].endswith("+00:00")
+
+
+def test_numpy_values_serialise() -> None:
+    import numpy as np
+
+    result = make_result(failing=False)
+    result.checks.append(CheckResult("drift", "score_psi", np.float64(0.05), 0.1, np.bool_(True)))
+    result.importance = {"age": np.float64(0.01)}  # type: ignore[dict-item]
+    data = json.loads(to_json(result, generated_at=STAMP))
+    assert data["checks"][-1] == {
+        "section": "drift",
+        "check": "score_psi",
+        "observed": 0.05,
+        "threshold": 0.1,
+        "passed": True,
+        "detail": "",
+    }
+    assert data["importance"] == {"age": 0.01}
