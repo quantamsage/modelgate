@@ -68,3 +68,5 @@ testpaths = ["tests"]
 [tool.coverage.run]
 branch = true
 source = ["modelgate"]
+# Exercised through a subprocess in tests/test_cli.py, which coverage does not follow.
+omit = ["*/modelgate/__main__.py"]
