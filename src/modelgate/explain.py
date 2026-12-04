@@ -134,7 +134,9 @@ def check_monotonicity(
         _, curve = partial_dependence(model, X, feature, grid_points=grid_points, seed=seed)
         steps = np.diff(curve)
         against = -steps if expected == "increasing" else steps
-        worst = max(float(np.max(against)), 0.0) if against.size else 0.0
+        worst = float(np.max(against)) if against.size else 0.0
+        # Clamp to zero; `max(-0.0, 0.0)` would keep -0.0 and print as "-0.00000".
+        worst = worst if worst > 0.0 else 0.0
         results.append(
             MonotonicityCheck(
                 feature=feature,

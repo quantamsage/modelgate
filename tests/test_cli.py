@@ -98,6 +98,7 @@ def test_validate_fails_severe_stress_with_exit_1(workspace: Path) -> None:
     result = validate(workspace, criteria, out="fail")
     assert result.exit_code == 1, result.output
     assert "FAIL stress/under_prediction_severe_recession" in result.output
+    assert "limit 1.7500 (observed " in result.output
     report = json.loads((workspace / "fail" / "report.json").read_text())
     assert report["passed"] is False
 

@@ -144,7 +144,7 @@ def validate(
     for failure in result.failures:
         typer.echo(
             f"  FAIL {failure.section}/{failure.check}: observed {failure.observed:.4f}, "
-            f"limit {failure.threshold:.4f} {failure.detail}".rstrip()
+            f"limit {failure.threshold:.4f}" + (f" ({failure.detail})" if failure.detail else "")
         )
     typer.echo(f"reports written to {out_dir}")
     raise typer.Exit(EXIT_PASS if result.passed else EXIT_FAIL)

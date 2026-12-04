@@ -169,3 +169,10 @@ def test_monotonicity_rejects_bad_settings(
             {"a": direction},  # type: ignore[dict-item]
             tolerance=tolerance,
         )
+
+
+def test_flat_curve_reports_positive_zero(small_x: pd.DataFrame) -> None:
+    # A curve that never moves must report 0.0, not -0.0 ("-0.00000" in reports).
+    result = check_monotonicity(FormulaModel({"a": 1.0}), small_x, {"noise": "increasing"})[0]
+    assert result.passed
+    assert str(result.worst_reversal) == "0.0"
